@@ -1,3 +1,5 @@
+import guiStyles from './gui_styles.css';
+
 export function Gui(list_collection){
     const collection = list_collection;
     const container = document.querySelector('.container');
@@ -45,12 +47,31 @@ export function Gui(list_collection){
             name.className = 'name';
             name.textContent=i.name;
 
-            const todos = document.createElement('div');
+            const todos = document.createElement('table');
             todos.className = 'todos';
             for(let j of i.todos){
-                const todo = document.createElement('p');
+                const todo = document.createElement('tr');
                 todo.className = 'todo';
-                todo.textContent = `${j.title} ${j.description}`;
+                if(j.priority === 'high'){
+                    todo.style.borderLeft = '3px solid red';
+                }else if(j.priority === 'medium'){
+                    todo.style.borderLeft = '3px solid orange';
+                }else{
+                    todo.style.borderLeft = '3px solid green';
+                }
+
+                const check = document.createElement('input');
+                check.type='checkbox';
+                const title = document.createElement('td');
+                title.textContent = `${j.title}`;
+                const description = document.createElement('td');
+                description.textContent = `${j.description}`;
+                const dueDate = document.createElement('td');
+                dueDate.textContent = `${j.dueDate}`;
+                todo.appendChild(check);
+                todo.appendChild(title);
+                todo.appendChild(description);
+                todo.appendChild(dueDate);
                 todos.appendChild(todo);
             }
             list_card.appendChild(name);

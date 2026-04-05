@@ -1,0 +1,11 @@
+.list_card .todos{
+    margin: 0;
+    padding: 5px;
+    width: 100%;
+}
+
+.list_card .todos .todo{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
