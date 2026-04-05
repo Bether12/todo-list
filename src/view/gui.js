@@ -51,13 +51,24 @@ export function Gui(list_collection){
             todos.className = 'todos';
 
             //Must be fixed since it adds buttons whenever clicked even when heightened 
-            list_card.addEventListener('click', (e)=>{
+            name.addEventListener('click', (e)=>{
                 list_card.style.height = '100%';
                 
+                const children = e.target.children;
+                if(children.namedItem('add_task')){
+                    return;
+                }
                 const taskBtn = document.createElement('button');
+                taskBtn.name = 'add_task';
+                taskBtn.className = 'add_task';
                 taskBtn.textContent = 'Add Task';
                 name.appendChild(taskBtn);
             });
+
+            name.addEventListener('dblclick', (e)=>{
+                
+            });
+
             for(let j of i.todos){
                 const todo = document.createElement('tr');
                 todo.className = 'todo';
