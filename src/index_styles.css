@@ -12,6 +12,7 @@ body{
 }
 
 header{
+    height: 10%;
     display: grid;
     justify-content: end;
     padding: 10px;
@@ -27,16 +28,7 @@ header > #add_list{
     background-color: var(--accent);
 }
 
-.list_card{
-    margin: 5px;
-    border: 1px solid var(--primary-color);
-    border-radius: 10px;
-}
-
-.list_card .name{
-    margin: 0;
-    padding: 5px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    background-color:var(--accent);
+.container{
+    height: clamp(75%, 60vh,80%);
+    overflow-y: scroll;
 }
