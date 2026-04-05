@@ -66,7 +66,8 @@ export function Gui(list_collection){
             });
 
             name.addEventListener('dblclick', (e)=>{
-                
+                list_card.style.height = 'auto';
+                name.removeChild(name.children.namedItem('add_task'));
             });
 
             for(let j of i.todos){
