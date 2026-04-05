@@ -9,21 +9,34 @@ export function Gui(list_collection){
         //Dialog components
         const form = document.createElement('form');
         form.action='dialog';
+        const label = document.createElement('label');
+        label.textContent = 'List name:';
+        label.htmlFor = 'name_input';
+        const input = document.createElement('input');
+        input.id = 'name_input';
+        input.placeholder = 'My List';
+        input.minLength = 1;
+        input.name = 'name_input';
         const formBtn = document.createElement('button');
         formBtn.type='submit';
         formBtn.textContent = 'Add';
         formBtn.addEventListener('click', (e)=>{
             e.preventDefault();
+            collection.addList(input.value);
+            refresh_lists();
             dialog.close();
         });
 
+        form.appendChild(label);
+        form.appendChild(input);
         form.appendChild(formBtn);
         dialog.appendChild(form);
         container.appendChild(dialog);
         dialog.showModal();
     });
 
-    const create_lists = function(){
+    const refresh_lists = function(){
+        container.innerHTML = '';
         for(let i of collection.list){
             const list_card = document.createElement('div');
             list_card.className = 'list_card';
@@ -47,5 +60,5 @@ export function Gui(list_collection){
     };
 
 
-    return {create_lists};
+    return {refresh_lists};
 };

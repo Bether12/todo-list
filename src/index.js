@@ -7,4 +7,4 @@ const collection = new Collection();
 const GUI = Gui(collection);
 
 collection.addTodo("Default list", "do the dishes", "wash perfectly the dishes", "tomorrow", "high");
-GUI.create_lists();
+GUI.refresh_lists();
