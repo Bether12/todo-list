@@ -25,3 +25,10 @@
     display: flex;
     justify-content: space-between;
 }
+
+.list_card .todos .todo td{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    width: clamp(25ch, 5vw, 30ch);
+}
