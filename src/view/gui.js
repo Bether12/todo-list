@@ -17,8 +17,9 @@ export function Gui(list_collection){
         const input = document.createElement('input');
         input.id = 'name_input';
         input.placeholder = 'My List';
-        input.minLength = 1;
+        input.minLength = 2;
         input.name = 'name_input';
+        input.required = true;
         const formBtn = document.createElement('button');
         formBtn.type='submit';
         formBtn.textContent = 'Add';
@@ -63,6 +64,90 @@ export function Gui(list_collection){
                 taskBtn.className = 'add_task';
                 taskBtn.textContent = 'Add Task';
                 name.appendChild(taskBtn);
+                taskBtn.addEventListener('click', (e)=>{
+                    e.stopPropagation();
+                    const taskDialog = document.createElement('dialog');
+                    const taskForm = document.createElement('form');
+                    taskForm.action='dialog';
+
+                    //name input
+                    const taskNameLabel = document.createElement('label');
+                    taskNameLabel.htmlFor = 'task_name_input';
+                    taskNameLabel.textContent = 'Task name:';
+                    const taskNameInput = document.createElement('input');
+                    taskNameInput.id = 'task_name_input';
+                    taskNameInput.placeholder = 'My Task';
+                    taskNameInput.minLength = 2;
+                    taskNameInput.required = true;
+
+                    //description input
+                    const taskDescripLabel = document.createElement('label');
+                    taskDescripLabel.htmlFor = 'task_descrip_input';
+                    taskDescripLabel.textContent = 'Task description:';
+                    const taskDescripInput = document.createElement('input');
+                    taskDescripInput.id = 'task_descrip_input';
+                    taskDescripInput.placeholder = 'My task is awesome';
+                    
+                    //due date input
+                    const taskDateLabel = document.createElement('label');
+                    taskDateLabel.htmlFor = 'task_date_input';
+                    taskDateLabel.textContent = 'Due Date:';
+                    const taskDateInput = document.createElement('input');
+                    taskDateInput.id = 'task_date_input';
+                    taskDateInput.type = 'datetime-local';
+                    taskDateInput.required = true;
+                    const currentDate = new Date();
+                    
+                    //priority input
+                    const taskPrLabel = document.createElement('label');
+                    taskPrLabel.htmlFor = 'task_pr_input';
+                    taskPrLabel.textContent = 'Priority Level:';
+                    const taskPrInput = document.createElement('select');
+                    taskPrInput.id = 'task_pr_input';
+                    taskPrInput.required = true;
+                    const highOpt = document.createElement('option');
+                    highOpt.textContent = 'High';
+                    highOpt.value = 'high';
+                    const mediumOpt = document.createElement('option');
+                    mediumOpt.textContent = 'Medium';
+                    mediumOpt.value = 'medium';
+                    const lowOpt = document.createElement('option');
+                    lowOpt.textContent = 'Low';
+                    lowOpt.value = 'low';
+
+                    const btn = document.createElement('button');
+                    btn.type = 'submit';
+                    btn.textContent = 'Add Task';
+                    btn.addEventListener('click', (e)=>{
+                        e.preventDefault();
+                        collection.addTodo(i.name, 
+                            taskNameInput.value, 
+                            taskDescripInput.value,
+                            taskDateInput.value,
+                            taskPrInput.value,
+                            undefined,
+                            undefined
+                        );
+                        taskDialog.close();
+                        refresh_lists();
+                    });
+
+                    taskForm.appendChild(taskNameLabel);
+                    taskForm.appendChild(taskNameInput);
+                    taskForm.appendChild(taskDescripLabel);
+                    taskForm.appendChild(taskDescripInput);
+                    taskForm.appendChild(taskDateLabel);
+                    taskForm.appendChild(taskDateInput);
+                    taskForm.appendChild(taskPrLabel);
+                    taskPrInput.appendChild(highOpt);
+                    taskPrInput.appendChild(mediumOpt);
+                    taskPrInput.appendChild(lowOpt);
+                    taskForm.appendChild(taskPrInput);
+                    taskForm.appendChild(btn);
+                    taskDialog.appendChild(taskForm);
+                    container.appendChild(taskDialog);
+                    taskDialog.showModal();
+                });
             });
 
             name.addEventListener('dblclick', (e)=>{
