@@ -47,6 +47,8 @@ export function Gui(list_collection){
             const name = document.createElement('div');
             name.className = 'name';
             name.textContent=i.name;
+            name.style.fontSize = '1.2rem';
+            name.style.fontWeight = 'bold';
 
             const tasksTodo = document.createElement('table');
             tasksTodo.className = 'tasks_todo';
@@ -178,11 +180,22 @@ export function Gui(list_collection){
                     container.appendChild(taskDialog);
                     taskDialog.showModal();
                 });
+
+                const deleteListBtn = document.createElement('button');
+                deleteListBtn.id = 'delete_list';
+                deleteListBtn.textContent = 'Delete List';
+                name.appendChild(deleteListBtn);
+                deleteListBtn.addEventListener('click', (e)=>{
+                    e.stopPropagation();
+                    collection.deleteList(i.name);
+                    refresh_lists();
+                });
             });
 
             name.addEventListener('dblclick', (e)=>{
                 list_card.style.height = 'auto';
                 name.removeChild(name.children.namedItem('add_task'));
+                name.removeChild(name.children.namedItem('delete_list'));
                 tableHead.removeChild(tableHead.children.namedItem('head_row'));
             });
 
