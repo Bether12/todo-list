@@ -199,12 +199,22 @@ export function Gui(list_collection){
 
                 const check = document.createElement('input');
                 check.type='checkbox';
+                if(j.done == true){
+                    check.checked = true;
+                }
                 const title = document.createElement('td');
                 title.textContent = `${j.title}`;
                 const description = document.createElement('td');
                 description.textContent = `${j.description}`;
                 const dueDate = document.createElement('td');
                 dueDate.textContent = `${j.dueDate}`;
+
+                check.addEventListener('click', (e)=>{
+                    collection.toggleDoneTodo(i.name, j.title);
+                    todo.style.textDecoration = (todo.style.textDecoration === 'line-through') ? 'none' : 'line-through';
+                    console.log(j.done);
+                });
+
                 todo.appendChild(check);
                 todo.appendChild(title);
                 todo.appendChild(description);
