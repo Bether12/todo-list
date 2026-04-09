@@ -14,10 +14,22 @@
     background-color:var(--accent);
 }
 
-.list_card .todos{
+.list_card .tasks_todo{
     margin: 0;
     padding: 5px;
     width: 100%;
+}
+
+.list_card .tasks_todo #table_head #head_row{
+    width: 100%;
+    display: flex;
+    justify-content:space-between;
+}
+
+.list_card .tasks_todo #table_head #head_row th{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .list_card .todos .todo{
@@ -29,6 +41,6 @@
 .list_card .todos .todo td{
     display: flex;
     flex-wrap: wrap;
-    justify-content: left;
-    width: clamp(25ch, 5vw, 30ch);
+    /*justify-content: left;*/
+    width: clamp(25ch, fit-content, 30ch);
 }

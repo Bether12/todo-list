@@ -48,8 +48,16 @@ export function Gui(list_collection){
             name.className = 'name';
             name.textContent=i.name;
 
-            const todos = document.createElement('table');
+            const tasksTodo = document.createElement('table');
+            tasksTodo.className = 'tasks_todo';
+
+            const todos = document.createElement('tbody');
             todos.className = 'todos';
+
+            const tableHead = document.createElement('thead');
+            tableHead.id = 'table_head'
+
+            tasksTodo.appendChild(tableHead);
 
             //Must be fixed since it adds buttons whenever clicked even when heightened 
             name.addEventListener('click', (e)=>{
@@ -59,6 +67,28 @@ export function Gui(list_collection){
                 if(children.namedItem('add_task')){
                     return;
                 }
+
+                const headRow = document.createElement('tr');
+                headRow.id = 'head_row';
+                const tableStatus = document.createElement('th');
+                tableStatus.textContent = 'Status';
+                tableStatus.scope = 'column';
+                const tableName = document.createElement('th');
+                tableName.textContent = 'Name';
+                tableName.scope = 'column';
+                const tableDescription = document.createElement('th');
+                tableDescription.textContent = 'Description';
+                tableDescription.scope = 'column';
+                const tableDueDate = document.createElement('th');
+                tableDueDate.textContent = 'Due Date';
+                tableDueDate.scope = 'column';
+
+                headRow.appendChild(tableStatus);
+                headRow.appendChild(tableName)
+                headRow.appendChild(tableDescription);
+                headRow.appendChild(tableDueDate);
+                tableHead.appendChild(headRow);
+
                 const taskBtn = document.createElement('button');
                 taskBtn.name = 'add_task';
                 taskBtn.className = 'add_task';
@@ -153,6 +183,7 @@ export function Gui(list_collection){
             name.addEventListener('dblclick', (e)=>{
                 list_card.style.height = 'auto';
                 name.removeChild(name.children.namedItem('add_task'));
+                tableHead.removeChild(tableHead.children.namedItem('head_row'));
             });
 
             for(let j of i.todos){
@@ -179,9 +210,10 @@ export function Gui(list_collection){
                 todo.appendChild(description);
                 todo.appendChild(dueDate);
                 todos.appendChild(todo);
+                tasksTodo.appendChild(todos);
             }
             list_card.appendChild(name);
-            list_card.appendChild(todos);
+            list_card.appendChild(tasksTodo);
             container.appendChild(list_card);
         } 
     };
