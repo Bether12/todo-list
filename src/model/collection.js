@@ -25,6 +25,18 @@ export class Collection{
             }
         }
     }
+    editTodo(listName, title, whatToEdit, value){
+        if((whatToEdit === 'title' || whatToEdit === 'dueDate' || whatToEdit === 'priority') && value === ''){
+            return;
+        }else{
+            const todo = this.list.find(elem => elem.name === listName).todos.find(elemn => elemn.title === title);
+            if(whatToEdit === 'description' && value === ''){
+                todo[whatToEdit] = '. . . ';
+            }else{
+                todo[whatToEdit] = value;
+            }
+        }
+    }
     toggleDoneTodo(listName, title){
         for(let list of this.list){
             if(list.name === listName){

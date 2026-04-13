@@ -217,15 +217,117 @@ export function Gui(list_collection){
                 }
                 const title = document.createElement('td');
                 title.textContent = `${j.title}`;
+                title.className = 'title';
                 const description = document.createElement('td');
                 description.textContent = `${j.description}`;
+                description.className = 'description';
                 const dueDate = document.createElement('td');
                 dueDate.textContent = `${j.dueDate}`;
+                dueDate.className = 'due_date';
 
                 check.addEventListener('click', (e)=>{
                     collection.toggleDoneTodo(i.name, j.title);
                     todo.style.textDecoration = (todo.style.textDecoration === 'line-through') ? 'none' : 'line-through';
                     console.log(j.done);
+                });
+
+                todo.addEventListener('click', (e)=>{
+                    e.stopPropagation();
+                    const td = e.target.closest('td');
+                    if(!td){
+                        return;
+                    }
+                    
+                    if(td.className === 'title'){
+                        if(td.children.namedItem('title_div')){
+                            return;
+                        }
+                        const div = document.createElement('div');
+                        div.id = 'title_div';
+
+                        const newLabel = document.createElement('label');
+                        newLabel.textContent = 'New Title:';
+                        newLabel.htmlFor = 'title_input';
+                        const newInput = document.createElement('input');
+                        newInput.placeholder = 'My new task';
+                        newInput.id = 'title_input';
+                        const newButton = document.createElement('button');
+                        newButton.textContent = 'Edit';
+                        newButton.addEventListener('click', (e)=>{
+                            collection.editTodo(i.name, j.title, 'title', newInput.value);
+                            div.remove();
+                            refresh_lists();
+                        });
+
+                        div.appendChild(newLabel);
+                        div.appendChild(newInput);
+                        div.appendChild(newButton);
+                        td.appendChild(div);
+                    }else if(td.className === 'description'){
+                        if(td.children.namedItem('description_div')){
+                            return;
+                        }
+                        const div = document.createElement('div');
+                        div.id = 'description_div';
+
+                        const newLabel = document.createElement('label');
+                        newLabel.htmlFor = 'description_input';
+                        newLabel.textContent = 'New Description:';
+                        const newInput = document.createElement('input');
+                        newInput.placeholder = 'My new task is awesome!';
+                        newInput.id = 'description_input';
+                        const newButton = document.createElement('button');
+                        newButton.textContent = 'Edit';
+                        newButton.addEventListener('click', (e)=>{
+                            collection.editTodo(i.name, j.title, 'description', newInput.value);
+                            div.remove();
+                            refresh_lists();
+                        });
+
+                        div.appendChild(newLabel);
+                        div.appendChild(newInput);
+                        div.appendChild(newButton);
+                        td.appendChild(div);
+                    }else if(td.className === 'due_date'){
+                        if(td.children.namedItem('date_div')){
+                            return;
+                        }
+                        const div = document.createElement('div');
+                        div.id = 'date_div';
+
+                        const newLabel = document.createElement('label');
+                        newLabel.htmlFor = 'date_input';
+                        newLabel.textContent = 'New Due Date:';
+                        const newInput = document.createElement('input');
+                        newInput.type = 'datetime-local';
+                        newInput.id = 'date_input';
+                        const newButton = document.createElement('button');
+                        newButton.textContent = 'Edit';
+                        newButton.addEventListener('click', (e)=>{
+                            collection.editTodo(i.name, j.title, 'dueDate', newInput.value);
+                            div.remove();
+                            refresh_lists();
+                        });
+
+                        div.appendChild(newLabel);
+                        div.appendChild(newInput);
+                        div.appendChild(newButton);
+                        td.appendChild(div);
+                    }else{
+                        return;
+                    }
+                });
+
+                todo.addEventListener('dblclick', (e)=>{
+                    e.stopPropagation();
+                    const td = e.target.closest('td');
+                    if(td.className === 'title' && td.children.namedItem('title_div')){
+                        td.removeChild(td.children.namedItem('title_div'));
+                    }else if(td.className === 'description' && td.children.namedItem('description_div')){
+                        td.removeChild(td.children.namedItem('description_div'));
+                    }else if(td.className === 'due_date' && td.children.namedItem('date_div')){
+                        td.removeChild(td.children.namedItem('date_div'));
+                    }
                 });
 
                 todo.appendChild(check);
