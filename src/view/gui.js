@@ -1,42 +1,12 @@
 import guiStyles from './gui_styles.css';
+import { eventMaster } from './event_master.js';
 
 export function Gui(list_collection){
     const collection = list_collection;
+    const eventMain = eventMaster(collection);
     const container = document.querySelector('.container');
+
     const addListBtn = document.querySelector('#add_list');
-
-    addListBtn.addEventListener('click',(e)=>{
-        const dialog = document.createElement('dialog');
-
-        //Dialog components
-        const form = document.createElement('form');
-        form.action='dialog';
-        const label = document.createElement('label');
-        label.textContent = 'List name:';
-        label.htmlFor = 'name_input';
-        const input = document.createElement('input');
-        input.id = 'name_input';
-        input.placeholder = 'My List';
-        input.minLength = 2;
-        input.name = 'name_input';
-        input.required = true;
-        const formBtn = document.createElement('button');
-        formBtn.type='submit';
-        formBtn.textContent = 'Add';
-        formBtn.addEventListener('click', (e)=>{
-            e.preventDefault();
-            collection.addList(input.value);
-            refresh_lists();
-            dialog.close();
-        });
-
-        form.appendChild(label);
-        form.appendChild(input);
-        form.appendChild(formBtn);
-        dialog.appendChild(form);
-        container.appendChild(dialog);
-        dialog.showModal();
-    });
 
     const refresh_lists = function(){
         container.innerHTML = '';
@@ -61,7 +31,6 @@ export function Gui(list_collection){
 
             tasksTodo.appendChild(tableHead);
 
-            //Must be fixed since it adds buttons whenever clicked even when heightened 
             name.addEventListener('click', (e)=>{
                 list_card.style.height = '100%';
                 
@@ -340,7 +309,9 @@ export function Gui(list_collection){
             list_card.appendChild(name);
             list_card.appendChild(tasksTodo);
             container.appendChild(list_card);
-        } 
+        }
+        
+        eventMain.addListEventListener(addListBtn, container, refresh_lists);
     };
 
 
