@@ -185,9 +185,113 @@ export const eventMaster = function(collection){
         }); 
     };
 
+    function todoAddEventListener(element, list_iter, todo_iter, refresh_lists){
+        element.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            const td = e.target.closest('td');
+            if(!td){
+                return;
+            }
+                    
+            if(td.className === 'title'){
+                if(td.children.namedItem('title_div')){
+                    return;
+                }
+                const div = document.createElement('div');
+                div.id = 'title_div';
+
+                const newLabel = document.createElement('label');
+                newLabel.textContent = 'New Title:';
+                newLabel.htmlFor = 'title_input';
+                const newInput = document.createElement('input');
+                newInput.placeholder = 'My new task';
+                newInput.id = 'title_input';
+                const newButton = document.createElement('button');
+                newButton.textContent = 'Edit';
+                newButton.addEventListener('click', (e)=>{
+                    collection.editTodo(list_iter.name, todo_iter.title, 'title', newInput.value);
+                    div.remove();
+                    refresh_lists();
+                });
+
+                div.appendChild(newLabel);
+                div.appendChild(newInput);
+                div.appendChild(newButton);
+                td.appendChild(div);
+            }else if(td.className === 'description'){
+                if(td.children.namedItem('description_div')){
+                    return;
+                }
+                const div = document.createElement('div');
+                div.id = 'description_div';
+
+                const newLabel = document.createElement('label');
+                newLabel.htmlFor = 'description_input';
+                newLabel.textContent = 'New Description:';
+                const newInput = document.createElement('input');
+                newInput.placeholder = 'My new task is awesome!';
+                newInput.id = 'description_input';
+                const newButton = document.createElement('button');
+                newButton.textContent = 'Edit';
+                newButton.addEventListener('click', (e)=>{
+                    collection.editTodo(list_iter.name, todo_iter.title, 'description', newInput.value);
+                    div.remove();
+                    refresh_lists();
+                });
+
+                div.appendChild(newLabel);
+                div.appendChild(newInput);
+                div.appendChild(newButton);
+                td.appendChild(div);
+            }else if(td.className === 'due_date'){
+                if(td.children.namedItem('date_div')){
+                    return;
+                }
+                const div = document.createElement('div');
+                div.id = 'date_div';
+
+                const newLabel = document.createElement('label');
+                newLabel.htmlFor = 'date_input';
+                newLabel.textContent = 'New Due Date:';
+                const newInput = document.createElement('input');
+                newInput.type = 'datetime-local';
+                newInput.id = 'date_input';
+                const newButton = document.createElement('button');
+                newButton.textContent = 'Edit';
+                newButton.addEventListener('click', (e)=>{
+                    collection.editTodo(list_iter.name, todo_iter.title, 'dueDate', newInput.value);
+                    div.remove();
+                    refresh_lists();
+                });
+
+                div.appendChild(newLabel);
+                div.appendChild(newInput);
+                div.appendChild(newButton);
+                td.appendChild(div);
+            }else{
+                return;
+            }
+        });
+
+        element.addEventListener('dblclick', (e)=>{
+            e.stopPropagation();
+            const td = e.target.closest('td');
+            if(!td){
+                return;
+            }else if(td.className === 'title' && td.children.namedItem('title_div')){
+                td.removeChild(td.children.namedItem('title_div'));
+            }else if(td.className === 'description' && td.children.namedItem('description_div')){
+                td.removeChild(td.children.namedItem('description_div'));
+            }else if(td.className === 'due_date' && td.children.namedItem('date_div')){
+                td.removeChild(td.children.namedItem('date_div'));
+            }
+        });
+    };
+
     return {
         addListEventListener, 
         nameEventListener,
         checkEventListener,
+        todoAddEventListener
     };
 };
