@@ -31,142 +31,7 @@ export function Gui(list_collection){
 
             tasksTodo.appendChild(tableHead);
 
-            name.addEventListener('click', (e)=>{
-                list_card.style.height = '100%';
-                
-                const children = e.target.children;
-                if(children.namedItem('add_task')){
-                    return;
-                }
-
-                const headRow = document.createElement('tr');
-                headRow.id = 'head_row';
-                const tableStatus = document.createElement('th');
-                tableStatus.textContent = 'Status';
-                tableStatus.scope = 'column';
-                const tableName = document.createElement('th');
-                tableName.textContent = 'Name';
-                tableName.scope = 'column';
-                const tableDescription = document.createElement('th');
-                tableDescription.textContent = 'Description';
-                tableDescription.scope = 'column';
-                const tableDueDate = document.createElement('th');
-                tableDueDate.textContent = 'Due Date';
-                tableDueDate.scope = 'column';
-
-                headRow.appendChild(tableStatus);
-                headRow.appendChild(tableName)
-                headRow.appendChild(tableDescription);
-                headRow.appendChild(tableDueDate);
-                tableHead.appendChild(headRow);
-
-                const taskBtn = document.createElement('button');
-                taskBtn.name = 'add_task';
-                taskBtn.className = 'add_task';
-                taskBtn.textContent = 'Add Task';
-                name.appendChild(taskBtn);
-                taskBtn.addEventListener('click', (e)=>{
-                    e.stopPropagation();
-                    const taskDialog = document.createElement('dialog');
-                    const taskForm = document.createElement('form');
-                    taskForm.action='dialog';
-
-                    //name input
-                    const taskNameLabel = document.createElement('label');
-                    taskNameLabel.htmlFor = 'task_name_input';
-                    taskNameLabel.textContent = 'Task name:';
-                    const taskNameInput = document.createElement('input');
-                    taskNameInput.id = 'task_name_input';
-                    taskNameInput.placeholder = 'My Task';
-                    taskNameInput.minLength = 2;
-                    taskNameInput.required = true;
-
-                    //description input
-                    const taskDescripLabel = document.createElement('label');
-                    taskDescripLabel.htmlFor = 'task_descrip_input';
-                    taskDescripLabel.textContent = 'Task description:';
-                    const taskDescripInput = document.createElement('input');
-                    taskDescripInput.id = 'task_descrip_input';
-                    taskDescripInput.placeholder = 'My task is awesome';
-                    
-                    //due date input
-                    const taskDateLabel = document.createElement('label');
-                    taskDateLabel.htmlFor = 'task_date_input';
-                    taskDateLabel.textContent = 'Due Date:';
-                    const taskDateInput = document.createElement('input');
-                    taskDateInput.id = 'task_date_input';
-                    taskDateInput.type = 'datetime-local';
-                    taskDateInput.required = true;
-                    const currentDate = new Date();
-                    
-                    //priority input
-                    const taskPrLabel = document.createElement('label');
-                    taskPrLabel.htmlFor = 'task_pr_input';
-                    taskPrLabel.textContent = 'Priority Level:';
-                    const taskPrInput = document.createElement('select');
-                    taskPrInput.id = 'task_pr_input';
-                    taskPrInput.required = true;
-                    const highOpt = document.createElement('option');
-                    highOpt.textContent = 'High';
-                    highOpt.value = 'high';
-                    const mediumOpt = document.createElement('option');
-                    mediumOpt.textContent = 'Medium';
-                    mediumOpt.value = 'medium';
-                    const lowOpt = document.createElement('option');
-                    lowOpt.textContent = 'Low';
-                    lowOpt.value = 'low';
-
-                    const btn = document.createElement('button');
-                    btn.type = 'submit';
-                    btn.textContent = 'Add Task';
-                    btn.addEventListener('click', (e)=>{
-                        e.preventDefault();
-                        collection.addTodo(i.name, 
-                            taskNameInput.value, 
-                            taskDescripInput.value,
-                            taskDateInput.value,
-                            taskPrInput.value,
-                            undefined,
-                            undefined
-                        );
-                        taskDialog.close();
-                        refresh_lists();
-                    });
-
-                    taskForm.appendChild(taskNameLabel);
-                    taskForm.appendChild(taskNameInput);
-                    taskForm.appendChild(taskDescripLabel);
-                    taskForm.appendChild(taskDescripInput);
-                    taskForm.appendChild(taskDateLabel);
-                    taskForm.appendChild(taskDateInput);
-                    taskForm.appendChild(taskPrLabel);
-                    taskPrInput.appendChild(highOpt);
-                    taskPrInput.appendChild(mediumOpt);
-                    taskPrInput.appendChild(lowOpt);
-                    taskForm.appendChild(taskPrInput);
-                    taskForm.appendChild(btn);
-                    taskDialog.appendChild(taskForm);
-                    container.appendChild(taskDialog);
-                    taskDialog.showModal();
-                });
-
-                const deleteListBtn = document.createElement('button');
-                deleteListBtn.id = 'delete_list';
-                deleteListBtn.textContent = 'Delete List';
-                name.appendChild(deleteListBtn);
-                deleteListBtn.addEventListener('click', (e)=>{
-                    e.stopPropagation();
-                    collection.deleteList(i.name);
-                    refresh_lists();
-                });
-            });
-
-            name.addEventListener('dblclick', (e)=>{
-                list_card.style.height = 'auto';
-                name.removeChild(name.children.namedItem('add_task'));
-                name.removeChild(name.children.namedItem('delete_list'));
-                tableHead.removeChild(tableHead.children.namedItem('head_row'));
-            });
+            eventMain.nameEventListener(name, container, list_card, tableHead, i, refresh_lists);
 
             for(let j of i.todos){
                 const todo = document.createElement('tr');
@@ -194,11 +59,7 @@ export function Gui(list_collection){
                 dueDate.textContent = `${j.dueDate}`;
                 dueDate.className = 'due_date';
 
-                check.addEventListener('click', (e)=>{
-                    collection.toggleDoneTodo(i.name, j.title);
-                    todo.style.textDecoration = (todo.style.textDecoration === 'line-through') ? 'none' : 'line-through';
-                    console.log(j.done);
-                });
+                eventMain.checkEventListener(check, i, j, todo);
 
                 todo.addEventListener('click', (e)=>{
                     e.stopPropagation();
