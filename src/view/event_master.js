@@ -129,9 +129,10 @@ export const eventMaster = function(collection){
                 btn.textContent = 'Add Task';
                 btn.addEventListener('click', (e)=>{
                     e.preventDefault();
+                    const taskDescription = taskDescripInput.value.trim().length == 0 ? '. . .' : taskDescripInput.value;
                     collection.addTodo(list_iter.name, 
                         taskNameInput.value, 
-                        taskDescripInput.value,
+                        taskDescription,
                         taskDateInput.value,
                         taskPrInput.value,
                         undefined,
@@ -204,7 +205,7 @@ export const eventMaster = function(collection){
                     refresh_lists();
                 }
             }
-            
+
             const td = e.target.closest('td');
             if(!td){
                 return;
