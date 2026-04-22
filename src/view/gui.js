@@ -16,6 +16,7 @@ export function Gui(list_collection){
 
             const name = document.createElement('div');
             name.className = 'name';
+            name.id = 'name';
             name.textContent=i.name;
             name.style.fontSize = '1.2rem';
             name.style.fontWeight = 'bold';
@@ -69,6 +70,7 @@ export function Gui(list_collection){
                 todo.appendChild(dueDate);
                 todos.appendChild(todo);
                 tasksTodo.appendChild(todos);
+                eventMain.tbodyAddEventListener(todo, refresh_lists);
             }
             list_card.appendChild(name);
             list_card.appendChild(tasksTodo);

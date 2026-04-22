@@ -2,7 +2,6 @@ import styles from './index_styles.css';
 import { Collection } from './model/collection.js';
 import { Gui } from './view/gui.js';
 
-const addList = document.querySelector('#add_list');
 const collection = new Collection();
 const GUI = Gui(collection);
 
