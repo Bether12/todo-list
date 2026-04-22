@@ -172,7 +172,6 @@ export const eventMaster = function(collection){
                         child.remove();
                     }
                 }
-                //refresh_lists();
             });
         });
 

@@ -50,6 +50,7 @@ export function Gui(list_collection){
                 check.type='checkbox';
                 if(j.done == true){
                     check.checked = true;
+                    todo.style.textDecoration = 'line-through';
                 }
                 const title = document.createElement('td');
                 title.textContent = `${j.title}`;
