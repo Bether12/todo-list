@@ -194,6 +194,17 @@ export const eventMaster = function(collection){
     function todoAddEventListener(element, list_iter, todo_iter, refresh_lists){
         element.addEventListener('click', (e)=>{
             e.stopPropagation();
+            if(e.ctrlKey === true){
+                e.stopPropagation();
+                const task = e.target;
+                const taskName = task.closest('.todo').children[1].textContent;
+                if(task){
+                    const listName = task.closest('.list_card').children.namedItem('name').dataset.name;
+                    collection.deleteTodo(listName, taskName);
+                    refresh_lists();
+                }
+            }
+            
             const td = e.target.closest('td');
             if(!td){
                 return;
@@ -294,26 +305,10 @@ export const eventMaster = function(collection){
         });
     };
 
-    function tbodyAddEventListener(element, refresh_lists){
-        element.addEventListener('click', (e)=>{
-            if(e.ctrlKey === true){
-                e.stopPropagation();
-                const task = e.target;
-                const taskName = task.closest('.todo').children[1].textContent;
-                if(task){
-                    const listName = task.closest('.list_card').children.namedItem('name').dataset.name;
-                    collection.deleteTodo(listName, taskName);
-                    refresh_lists();
-                }
-            }
-        });
-    };
-
     return {
         addListEventListener, 
         nameEventListener,
         checkEventListener,
         todoAddEventListener,
-        tbodyAddEventListener
     };
 };

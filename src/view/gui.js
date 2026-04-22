@@ -72,7 +72,6 @@ export function Gui(list_collection){
                 todo.appendChild(dueDate);
                 todos.appendChild(todo);
                 tasksTodo.appendChild(todos);
-                eventMain.tbodyAddEventListener(todo, refresh_lists);
             }
             list_card.appendChild(name);
             list_card.appendChild(tasksTodo);
