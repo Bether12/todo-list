@@ -18,6 +18,7 @@ export function Gui(list_collection){
             name.className = 'name';
             name.id = 'name';
             name.textContent=i.name;
+            name.dataset.name = i.name;
             name.style.fontSize = '1.2rem';
             name.style.fontWeight = 'bold';
 

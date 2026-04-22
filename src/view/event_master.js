@@ -165,7 +165,14 @@ export const eventMaster = function(collection){
             deleteListBtn.addEventListener('click', (e)=>{
                 e.stopPropagation();
                 collection.deleteList(list_iter.name);
-                refresh_lists();
+                for(let child of container.children){
+                    console.log(child.children.namedItem('name').children);
+                    console.log();
+                    if(child.children.namedItem('name').dataset.name === list_iter.name){
+                        child.remove();
+                    }
+                }
+                //refresh_lists();
             });
         });
 
@@ -295,7 +302,7 @@ export const eventMaster = function(collection){
                 const task = e.target;
                 const taskName = task.closest('.todo').children[1].textContent;
                 if(task){
-                    const listName = task.closest('.list_card').children.namedItem('name').textContent;
+                    const listName = task.closest('.list_card').children.namedItem('name').dataset.name;
                     collection.deleteTodo(listName, taskName);
                     refresh_lists();
                 }
