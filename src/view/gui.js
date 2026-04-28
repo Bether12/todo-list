@@ -47,11 +47,15 @@ export function Gui(list_collection){
                 }
 
                 const check = document.createElement('input');
+                check.className = 'checkbox';
                 check.type='checkbox';
                 if(j.done == true){
                     check.checked = true;
                     todo.style.textDecoration = 'line-through';
                 }
+                const check_td = document.createElement('td');
+                check_td.appendChild(check);
+                check_td.className = 'check_td';
                 const title = document.createElement('td');
                 title.textContent = `${j.title}`;
                 title.className = 'title';
@@ -66,7 +70,7 @@ export function Gui(list_collection){
 
                 eventMain.todoAddEventListener(todo, i, j, refresh_lists);
 
-                todo.appendChild(check);
+                todo.appendChild(check_td);
                 todo.appendChild(title);
                 todo.appendChild(description);
                 todo.appendChild(dueDate);

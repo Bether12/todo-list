@@ -193,6 +193,7 @@ export const eventMaster = function(collection){
     };
 
     function todoAddEventListener(element, list_iter, todo_iter, refresh_lists){
+        //Implement granular refresh
         element.addEventListener('click', (e)=>{
             e.stopPropagation();
             if(e.ctrlKey === true){
@@ -210,13 +211,50 @@ export const eventMaster = function(collection){
             if(!td){
                 return;
             }
-                    
-            if(td.className === 'title'){
-                if(td.children.namedItem('title_div')){
+            
+            if(td.className === 'check_td'){
+                if(td.childNodes.length > 1){
                     return;
                 }
                 const div = document.createElement('div');
-                div.id = 'title_div';
+                div.className = 'check_div';
+
+                const newLabel = document.createElement('label');
+                newLabel.textContent = 'New Priority:';
+                newLabel.htmlFor = 'priority_input';
+                const newInput = document.createElement('select');
+                const option1 = document.createElement('option');
+                option1.value = 'high';
+                option1.textContent = 'High';
+                const option2 = document.createElement('option');
+                option2.value = 'medium'
+                option2.textContent = 'Medium';
+                const option3 = document.createElement('option');
+                option3.value = 'low';
+                option3.textContent = 'Low';
+                newInput.className = `priority_input`;
+                newInput.appendChild(option1);
+                newInput.appendChild(option2);
+                newInput.appendChild(option3);
+                const newButton = document.createElement('button');
+                newButton.textContent = 'Edit';
+                newButton.addEventListener('click', (e)=>{
+                    collection.editTodo(list_iter.name, todo_iter.title, 'priority', newInput.value);
+                    div.remove();
+                    refresh_lists();
+                });
+
+                div.appendChild(newLabel);
+                div.appendChild(newInput);
+                div.appendChild(newButton);
+                td.appendChild(div);
+
+            }else if(td.className === 'title'){
+                if(td.childNodes.length > 1){
+                    return;
+                }
+                const div = document.createElement('div');
+                div.className = 'title_div';
 
                 const newLabel = document.createElement('label');
                 newLabel.textContent = 'New Title:';
@@ -237,11 +275,11 @@ export const eventMaster = function(collection){
                 div.appendChild(newButton);
                 td.appendChild(div);
             }else if(td.className === 'description'){
-                if(td.children.namedItem('description_div')){
+                if(td.childNodes.length > 1){
                     return;
                 }
                 const div = document.createElement('div');
-                div.id = 'description_div';
+                div.className = 'description_div';
 
                 const newLabel = document.createElement('label');
                 newLabel.htmlFor = 'description_input';
@@ -262,11 +300,11 @@ export const eventMaster = function(collection){
                 div.appendChild(newButton);
                 td.appendChild(div);
             }else if(td.className === 'due_date'){
-                if(td.children.namedItem('date_div')){
+                if(td.childNodes.length > 1){
                     return;
                 }
                 const div = document.createElement('div');
-                div.id = 'date_div';
+                div.className = 'date_div';
 
                 const newLabel = document.createElement('label');
                 newLabel.htmlFor = 'date_input';
@@ -296,12 +334,12 @@ export const eventMaster = function(collection){
             const td = e.target.closest('td');
             if(!td){
                 return;
-            }else if(td.className === 'title' && td.children.namedItem('title_div')){
-                td.removeChild(td.children.namedItem('title_div'));
-            }else if(td.className === 'description' && td.children.namedItem('description_div')){
-                td.removeChild(td.children.namedItem('description_div'));
-            }else if(td.className === 'due_date' && td.children.namedItem('date_div')){
-                td.removeChild(td.children.namedItem('date_div'));
+            }else if(td.className === 'title' && td.childNodes.length > 1){
+                td.removeChild(td.childNodes[1]);
+            }else if(td.className === 'description' && td.childNodes.length > 1){
+                td.removeChild(td.childNodes[1]);
+            }else if(td.className === 'due_date' && td.childNodes.length > 1){
+                td.removeChild(td.childNodes[1]);
             }
         });
     };
