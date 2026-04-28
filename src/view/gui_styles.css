@@ -23,7 +23,7 @@
     background: white;
 }
 
-.list_card #delete_list{
+.list_card .delete_list{
     padding: 6px;
     border: 2px solid black;
     border-radius: 10px;

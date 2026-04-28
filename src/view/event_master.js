@@ -160,7 +160,7 @@ export const eventMaster = function(collection){
             });
 
             const deleteListBtn = document.createElement('button');
-            deleteListBtn.id = 'delete_list';
+            deleteListBtn.className = 'delete_list';
             deleteListBtn.textContent = 'Delete List';
             element.appendChild(deleteListBtn);
             deleteListBtn.addEventListener('click', (e)=>{
@@ -201,7 +201,7 @@ export const eventMaster = function(collection){
                 const task = e.target;
                 const taskName = task.closest('.todo').children[1].textContent;
                 if(task){
-                    const listName = task.closest('.list_card').children.namedItem('name').dataset.name;
+                    const listName = task.closest('.list_card').childNodes[0].dataset.name;
                     collection.deleteTodo(listName, taskName);
                     refresh_lists();
                 }
@@ -221,7 +221,7 @@ export const eventMaster = function(collection){
 
                 const newLabel = document.createElement('label');
                 newLabel.textContent = 'New Priority:';
-                newLabel.htmlFor = 'priority_input';
+                newLabel.htmlFor = `priority_input_${td.closest('tr').dataset.id}`;
                 const newInput = document.createElement('select');
                 const option1 = document.createElement('option');
                 option1.value = 'high';
@@ -232,7 +232,7 @@ export const eventMaster = function(collection){
                 const option3 = document.createElement('option');
                 option3.value = 'low';
                 option3.textContent = 'Low';
-                newInput.className = `priority_input`;
+                newInput.id = `priority_input_${td.closest('tr').dataset.id}`;
                 newInput.appendChild(option1);
                 newInput.appendChild(option2);
                 newInput.appendChild(option3);
@@ -258,10 +258,10 @@ export const eventMaster = function(collection){
 
                 const newLabel = document.createElement('label');
                 newLabel.textContent = 'New Title:';
-                newLabel.htmlFor = 'title_input';
+                newLabel.htmlFor = `title_input_${td.closest('tr').dataset.id}`;
                 const newInput = document.createElement('input');
                 newInput.placeholder = 'My new task';
-                newInput.id = 'title_input';
+                newInput.id = `title_input_${td.closest('tr').dataset.id}`;
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
@@ -282,11 +282,11 @@ export const eventMaster = function(collection){
                 div.className = 'description_div';
 
                 const newLabel = document.createElement('label');
-                newLabel.htmlFor = 'description_input';
+                newLabel.htmlFor = `description_input_${td.closest('tr').dataset.id}`;
                 newLabel.textContent = 'New Description:';
                 const newInput = document.createElement('input');
                 newInput.placeholder = 'My new task is awesome!';
-                newInput.id = 'description_input';
+                newInput.id = `description_input_${td.closest('tr').dataset.id}`;
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
@@ -307,11 +307,11 @@ export const eventMaster = function(collection){
                 div.className = 'date_div';
 
                 const newLabel = document.createElement('label');
-                newLabel.htmlFor = 'date_input';
+                newLabel.htmlFor = `date_input_${td.closest('tr').dataset.id}`;
                 newLabel.textContent = 'New Due Date:';
                 const newInput = document.createElement('input');
                 newInput.type = 'datetime-local';
-                newInput.id = 'date_input';
+                newInput.id = `date_input_${td.closest('tr').dataset.id}`;
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
@@ -334,6 +334,8 @@ export const eventMaster = function(collection){
             const td = e.target.closest('td');
             if(!td){
                 return;
+            }else if(td.className === 'check_td' && td.childNodes.length > 1){
+                td.removeChild(td.childNodes[1]);
             }else if(td.className === 'title' && td.childNodes.length > 1){
                 td.removeChild(td.childNodes[1]);
             }else if(td.className === 'description' && td.childNodes.length > 1){

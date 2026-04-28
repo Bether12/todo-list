@@ -16,7 +16,6 @@ export function Gui(list_collection){
 
             const name = document.createElement('div');
             name.className = 'name';
-            name.id = 'name';
             name.textContent=i.name;
             name.dataset.name = i.name;
             name.style.fontSize = '1.2rem';
@@ -29,7 +28,7 @@ export function Gui(list_collection){
             todos.className = 'todos';
 
             const tableHead = document.createElement('thead');
-            tableHead.id = 'table_head'
+            tableHead.className = 'table_head'
 
             tasksTodo.appendChild(tableHead);
 
@@ -38,6 +37,7 @@ export function Gui(list_collection){
             for(let j of i.todos){
                 const todo = document.createElement('tr');
                 todo.className = 'todo';
+                todo.dataset.id = j.getId();
                 if(j.priority === 'high'){
                     todo.style.borderLeft = '3px solid red';
                 }else if(j.priority === 'medium'){
