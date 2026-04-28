@@ -135,7 +135,6 @@ export const eventMaster = function(collection){
                         taskDescription,
                         taskDateInput.value,
                         taskPrInput.value,
-                        undefined,
                         undefined
                     );
                     taskDialog.close();

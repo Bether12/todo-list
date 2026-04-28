@@ -14,13 +14,13 @@ export class Collection{
     deleteList(name){
         this.list = this.list.filter(a=> a.name !== name);
     }
-    addTodo(listName,title, description, dueDate, priority, notes, checklist){
+    addTodo(listName,title, description, dueDate, priority, notes){
         if(title === "" || dueDate === "" || priority === ""){
             throw Error("Mandatory task fields cannot be empty");
         }else{
             for(let list of this.list){
                 if(list.name === listName){
-                    list.todos.push(new Todo(title, description, dueDate, priority, notes, checklist))
+                    list.todos.push(new Todo(title, description, dueDate, priority, notes))
                 }
             }
         }
