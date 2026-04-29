@@ -82,10 +82,9 @@ export const eventMaster = function(collection){
                     check.type = 'checkbox';
                     check.className = 'subtask_check';
                     subTask.textContent = subtask.description;
-                    
                     if(subtask.done === true){
                         check.checked = true;
-                        subTask.style.textDecoration = 'line-through'
+                        subTask.style.textDecoration = 'line-through';
                     }
                     check.addEventListener('click', (e)=>{
                         collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);

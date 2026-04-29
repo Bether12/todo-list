@@ -29,7 +29,8 @@ export class Todo{
 
     toggleSubTask(id){
         const subTask = this.checklist.find(a => a.id === id);
-        subTask.status = subTask.status === true? false : true;
+        subTask.done = subTask.done === true? false : true;
+        console.log(subTask.done);
     }
 
     deleteSubTask(id){
