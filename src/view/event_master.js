@@ -41,12 +41,12 @@ export const eventMaster = function(collection){
             list_card.style.height = '100%';
                 
             const children = e.target.children;
-            if(children.namedItem('add_task')){
+            if(Array.from(children).find(a => a.className === 'add_task')){
                 return;
             }
 
             const headRow = document.createElement('tr');
-            headRow.id = 'head_row';
+            headRow.className = 'head_row';
             const tableStatus = document.createElement('th');
             tableStatus.textContent = 'Status';
             tableStatus.scope = 'column';
@@ -67,7 +67,6 @@ export const eventMaster = function(collection){
             tableHead.appendChild(headRow);
 
             const taskBtn = document.createElement('button');
-            taskBtn.name = 'add_task';
             taskBtn.className = 'add_task';
             taskBtn.textContent = 'Add Task';
             element.appendChild(taskBtn);
@@ -166,9 +165,7 @@ export const eventMaster = function(collection){
                 e.stopPropagation();
                 collection.deleteList(list_iter.name);
                 for(let child of container.children){
-                    console.log(child.children.namedItem('name').children);
-                    console.log();
-                    if(child.children.namedItem('name').dataset.name === list_iter.name){
+                    if(Array.from(child.childNodes).find(child => child.className === 'name').dataset.name === list_iter.name){
                         child.remove();
                     }
                 }
@@ -178,9 +175,12 @@ export const eventMaster = function(collection){
         //Reverse operation for list name click
         element.addEventListener('dblclick', (e)=>{
             list_card.style.height = 'auto';
-            element.removeChild(element.children.namedItem('add_task'));
-            element.removeChild(element.children.namedItem('delete_list'));
-            tableHead.removeChild(tableHead.children.namedItem('head_row'));
+            console.log(Array.from(element.childNodes).find(child => child.className === 'add_task'))
+            Array.from(element.childNodes).find(child => child.className === 'add_task').remove();
+            console.log(Array.from(element.childNodes).find(child => child.className === 'delete_list'));
+            Array.from(element.childNodes).find(child => child.className === 'delete_list').remove();
+            console.log(Array.from(tableHead.childNodes).find(child => child.className === 'head_row'));
+            Array.from(tableHead.childNodes).find(child => child.className === 'head_row').remove();
         });
     };
 

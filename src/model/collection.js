@@ -55,4 +55,20 @@ export class Collection{
             }
         }
     }
+
+    addSubTask(listName, todoTitle, description){
+       this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).addSubTask(description);
+    }
+
+    editSubTask(listName, todoTitle, id, newDescription){
+        
+    }
+
+    toggleSubTask(listName, todoTitle, id){
+        
+    }
+
+    deleteSubTask(listName, todoTitle, id){
+        
+    }
 }
