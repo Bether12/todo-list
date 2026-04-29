@@ -66,6 +66,38 @@ export const eventMaster = function(collection){
             headRow.appendChild(tableDueDate);
             tableHead.appendChild(headRow);
 
+            //create subtask for each task
+            const DOMTodos = tableHead.parentElement.childNodes[1].childNodes;
+            let counter = 0;
+            for(let todo of list_iter.todos){
+                const selectedTodo = DOMTodos[counter];
+                const checkList = document.createElement('ul');
+                checkList.className = 'checklist';
+                checkList.style.listStyle = 'none';
+                for(let subtask of todo.checklist){
+                    const subTask = document.createElement('li');
+                    subTask.className = 'subtask';
+                    subTask.dataset.id = subtask.id;
+                    const check = document.createElement('input');
+                    check.type = 'checkbox';
+                    check.className = 'subtask_check';
+                    subTask.textContent = subtask.description;
+                    
+                    if(subtask.done === true){
+                        check.checked = true;
+                        subTask.style.textDecoration = 'line-through'
+                    }
+                    check.addEventListener('click', (e)=>{
+                        collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);
+                        subTask.style.textDecoration = (subTask.style.textDecoration === 'line-through') ? 'none' : 'line-through';
+                    });
+                    subTask.insertBefore(check, subTask.childNodes[0]);
+                    checkList.appendChild(subTask);
+                }
+                selectedTodo.after(checkList);
+                counter++;
+            }
+
             const taskBtn = document.createElement('button');
             taskBtn.className = 'add_task';
             taskBtn.textContent = 'Add Task';
@@ -175,12 +207,15 @@ export const eventMaster = function(collection){
         //Reverse operation for list name click
         element.addEventListener('dblclick', (e)=>{
             list_card.style.height = 'auto';
-            console.log(Array.from(element.childNodes).find(child => child.className === 'add_task'))
             Array.from(element.childNodes).find(child => child.className === 'add_task').remove();
-            console.log(Array.from(element.childNodes).find(child => child.className === 'delete_list'));
             Array.from(element.childNodes).find(child => child.className === 'delete_list').remove();
-            console.log(Array.from(tableHead.childNodes).find(child => child.className === 'head_row'));
             Array.from(tableHead.childNodes).find(child => child.className === 'head_row').remove();
+            const todos = Array.from(tableHead.parentElement.childNodes[1].childNodes);
+            for(let todo of todos){
+                if(todo.className === 'checklist'){
+                    todo.remove();
+                }
+            }
         });
     };
 

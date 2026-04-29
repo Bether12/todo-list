@@ -58,6 +58,5 @@
 .list_card .todos .todo td{
     display: flex;
     flex-wrap: wrap;
-    /*justify-content: left;*/
     width: clamp(25ch, fit-content, 30ch);
 }
