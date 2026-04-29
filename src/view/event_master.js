@@ -220,6 +220,7 @@ export const eventMaster = function(collection){
 
     function checkEventListener(element, list_iter, todo_iter, todo_row){
         element.addEventListener('click', (e)=>{
+            e.stopPropagation();
             collection.toggleDoneTodo(list_iter.name, todo_iter.title);
             todo_row.style.textDecoration = (todo_row.style.textDecoration === 'line-through') ? 'none' : 'line-through';
         }); 
