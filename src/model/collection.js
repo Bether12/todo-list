@@ -61,14 +61,14 @@ export class Collection{
     }
 
     editSubTask(listName, todoTitle, id, newDescription){
-        
+        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).editSubTask(id, newDescription);
     }
 
     toggleSubTask(listName, todoTitle, id){
-        
+        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).toggleSubTask(id);
     }
 
     deleteSubTask(listName, todoTitle, id){
-        
+        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).deleteSubTask(id);
     }
 }
