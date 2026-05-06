@@ -70,10 +70,25 @@ export const eventMaster = function(collection){
             const DOMTodos = tableHead.parentElement.childNodes[1].childNodes;
             let counter = 0;
             for(let todo of list_iter.todos){
-                const selectedTodo = DOMTodos[counter];
+                let selectedTodo = DOMTodos[counter];
+                console.log(selectedTodo);
+                console.log(DOMTodos);
+                if(selectedTodo.className === 'checklist'){
+                    counter++;
+                    selectedTodo = DOMTodos[counter];
+                    if(!selectedTodo) break;
+                }
                 const checkList = document.createElement('ul');
                 checkList.className = 'checklist';
                 checkList.style.listStyle = 'none';
+
+                const addSubtaskButton = document.createElement('button');
+                addSubtaskButton.textContent = 'Add Subtask';
+                addSubtaskButton.className = 'add_subtask';
+                addSubtaskButton.addEventListener('click', (e)=>{
+
+                });
+                
                 for(let subtask of todo.checklist){
                     const subTask = document.createElement('li');
                     subTask.className = 'subtask';
@@ -93,6 +108,7 @@ export const eventMaster = function(collection){
                     subTask.insertBefore(check, subTask.childNodes[0]);
                     checkList.appendChild(subTask);
                 }
+                checkList.appendChild(addSubtaskButton);
                 selectedTodo.after(checkList);
                 counter++;
             }
@@ -211,7 +227,7 @@ export const eventMaster = function(collection){
             Array.from(tableHead.childNodes).find(child => child.className === 'head_row').remove();
             const todos = Array.from(tableHead.parentElement.childNodes[1].childNodes);
             for(let todo of todos){
-                if(todo.className === 'checklist'){
+                if(todo.className === 'checklist' || todo.className === 'add_subtask'){
                     todo.remove();
                 }
             }
