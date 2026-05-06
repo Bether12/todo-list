@@ -60,3 +60,24 @@
     flex-wrap: wrap;
     width: clamp(25ch, fit-content, 30ch);
 }
+
+/*Dialog styles*/
+.dialog{
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+}
+
+.dialog form{
+    display: flex;
+    flex-direction: column; 
+    gap: 15px;
+}
+
+input:required, select:required{
+    border:1px solid red;
+}
+
+input:valid, select:valid{
+    border: 1px solid green;
+}
