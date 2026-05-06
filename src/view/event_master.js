@@ -125,6 +125,36 @@ export const eventMaster = function(collection){
                         collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);
                         subTask.style.textDecoration = (subTask.style.textDecoration === 'line-through') ? 'none' : 'line-through';
                     });
+                    subTask.addEventListener('click', (e)=>{
+                        if(e.ctrlKey === true){
+                            e.target.remove();
+                            collection.deleteSubTask(list_iter.name, todo.title, subTask.dataset.id);
+                        }else if(e.shiftKey === true){
+                            const dialog = document.createElement('dialog');
+                            const label = document.createElement('label');
+                            label.textContent = "Subtask's new description:";
+                            label.htmlFor = 'subtask_input';
+                            const input = document.createElement('input');
+                            input.id = 'subtask_input';
+                            input.placeholder = 'Be awesome again';
+                            input.minLength = 2;
+                            const button = document.createElement('button');
+                            button.textContent = 'Edit subtask';
+                            button.addEventListener('click', (e)=>{
+                                e.preventDefault();
+                                dialog.close();
+                                collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
+                                dialog.remove();
+                                refresh_lists();
+                            });
+
+                            dialog.appendChild(label);
+                            dialog.appendChild(input);
+                            dialog.appendChild(button);
+                            container.appendChild(dialog);
+                            dialog.showModal();
+                        }
+                    });
                     subTask.insertBefore(check, subTask.childNodes[0]);
                     checkList.appendChild(subTask);
                 }
