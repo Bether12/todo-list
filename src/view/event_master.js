@@ -67,100 +67,102 @@ export const eventMaster = function(collection){
             tableHead.appendChild(headRow);
 
             //create subtask for each task
-            const DOMTodos = tableHead.parentElement.childNodes[1].childNodes;
-            let counter = 0;
-            for(let todo of list_iter.todos){
-                let selectedTodo = DOMTodos[counter];
-                if(selectedTodo.className === 'checklist'){
-                    counter++;
-                    selectedTodo = DOMTodos[counter];
-                    if(!selectedTodo) break;
-                }
-                const checkList = document.createElement('ul');
-                checkList.className = 'checklist';
-                checkList.style.listStyle = 'none';
-
-                const addSubtaskButton = document.createElement('button');
-                addSubtaskButton.textContent = 'Add Subtask';
-                addSubtaskButton.className = 'add_subtask';
-                addSubtaskButton.addEventListener('click', (e)=>{
-                    const dialog = document.createElement('dialog');
-                    const label = document.createElement('label');
-                    label.textContent = "New subtask's description:";
-                    label.htmlFor = 'subtask_input';
-                    const input = document.createElement('input');
-                    input.id = 'subtask_input';
-                    input.placeholder = 'Be awesome';
-                    input.minLength = 2;
-                    const button = document.createElement('button');
-                    button.textContent = 'Add subtask';
-                    button.addEventListener('click', (e)=>{
-                        e.preventDefault();
-                        dialog.close();
-                        collection.addSubTask( list_iter.name, todo.title ,input.value);
-                        dialog.remove();
-                        refresh_lists();
-                    });
-
-                    dialog.appendChild(label);
-                    dialog.appendChild(input);
-                    dialog.appendChild(button);
-                    container.appendChild(dialog);
-                    dialog.showModal();
-                });
-                
-                for(let subtask of todo.checklist){
-                    const subTask = document.createElement('li');
-                    subTask.className = 'subtask';
-                    subTask.dataset.id = subtask.id;
-                    const check = document.createElement('input');
-                    check.type = 'checkbox';
-                    check.className = 'subtask_check';
-                    subTask.textContent = subtask.description;
-                    if(subtask.done === true){
-                        check.checked = true;
-                        subTask.style.textDecoration = 'line-through';
+            if(tableHead.parentElement.childNodes[1]){
+                const DOMTodos = tableHead.parentElement.childNodes[1].childNodes;
+                let counter = 0;
+                for(let todo of list_iter.todos){
+                    let selectedTodo = DOMTodos[counter];
+                    if(selectedTodo.className === 'checklist'){
+                        counter++;
+                        selectedTodo = DOMTodos[counter];
+                        if(!selectedTodo) break;
                     }
-                    check.addEventListener('click', (e)=>{
-                        collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);
-                        subTask.style.textDecoration = (subTask.style.textDecoration === 'line-through') ? 'none' : 'line-through';
-                    });
-                    subTask.addEventListener('click', (e)=>{
-                        if(e.ctrlKey === true){
-                            e.target.remove();
-                            collection.deleteSubTask(list_iter.name, todo.title, subTask.dataset.id);
-                        }else if(e.shiftKey === true){
-                            const dialog = document.createElement('dialog');
-                            const label = document.createElement('label');
-                            label.textContent = "Subtask's new description:";
-                            label.htmlFor = 'subtask_input';
-                            const input = document.createElement('input');
-                            input.id = 'subtask_input';
-                            input.placeholder = 'Be awesome again';
-                            input.minLength = 2;
-                            const button = document.createElement('button');
-                            button.textContent = 'Edit subtask';
-                            button.addEventListener('click', (e)=>{
-                                e.preventDefault();
-                                dialog.close();
-                                collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
-                                dialog.remove();
-                                refresh_lists();
-                            });
+                    const checkList = document.createElement('ul');
+                    checkList.className = 'checklist';
+                    checkList.style.listStyle = 'none';
 
-                            dialog.appendChild(label);
-                            dialog.appendChild(input);
-                            dialog.appendChild(button);
-                            container.appendChild(dialog);
-                            dialog.showModal();
-                        }
+                    const addSubtaskButton = document.createElement('button');
+                    addSubtaskButton.textContent = 'Add Subtask';
+                    addSubtaskButton.className = 'add_subtask';
+                    addSubtaskButton.addEventListener('click', (e)=>{
+                        const dialog = document.createElement('dialog');
+                        const label = document.createElement('label');
+                        label.textContent = "New subtask's description:";
+                        label.htmlFor = 'subtask_input';
+                        const input = document.createElement('input');
+                        input.id = 'subtask_input';
+                        input.placeholder = 'Be awesome';
+                        input.minLength = 2;
+                        const button = document.createElement('button');
+                        button.textContent = 'Add subtask';
+                        button.addEventListener('click', (e)=>{
+                            e.preventDefault();
+                            dialog.close();
+                            collection.addSubTask( list_iter.name, todo.title ,input.value);
+                            dialog.remove();
+                            refresh_lists();
+                        });
+
+                        dialog.appendChild(label);
+                        dialog.appendChild(input);
+                        dialog.appendChild(button);
+                        container.appendChild(dialog);
+                        dialog.showModal();
                     });
-                    subTask.insertBefore(check, subTask.childNodes[0]);
-                    checkList.appendChild(subTask);
+                    
+                    for(let subtask of todo.checklist){
+                        const subTask = document.createElement('li');
+                        subTask.className = 'subtask';
+                        subTask.dataset.id = subtask.id;
+                        const check = document.createElement('input');
+                        check.type = 'checkbox';
+                        check.className = 'subtask_check';
+                        subTask.textContent = subtask.description;
+                        if(subtask.done === true){
+                            check.checked = true;
+                            subTask.style.textDecoration = 'line-through';
+                        }
+                        check.addEventListener('click', (e)=>{
+                            collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);
+                            subTask.style.textDecoration = (subTask.style.textDecoration === 'line-through') ? 'none' : 'line-through';
+                        });
+                        subTask.addEventListener('click', (e)=>{
+                            if(e.ctrlKey === true){
+                                e.target.remove();
+                                collection.deleteSubTask(list_iter.name, todo.title, subTask.dataset.id);
+                            }else if(e.shiftKey === true){
+                                const dialog = document.createElement('dialog');
+                                const label = document.createElement('label');
+                                label.textContent = "Subtask's new description:";
+                                label.htmlFor = 'subtask_input';
+                                const input = document.createElement('input');
+                                input.id = 'subtask_input';
+                                input.placeholder = 'Be awesome again';
+                                input.minLength = 2;
+                                const button = document.createElement('button');
+                                button.textContent = 'Edit subtask';
+                                button.addEventListener('click', (e)=>{
+                                    e.preventDefault();
+                                    dialog.close();
+                                    collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
+                                    dialog.remove();
+                                    refresh_lists();
+                                });
+
+                                dialog.appendChild(label);
+                                dialog.appendChild(input);
+                                dialog.appendChild(button);
+                                container.appendChild(dialog);
+                                dialog.showModal();
+                            }
+                        });
+                        subTask.insertBefore(check, subTask.childNodes[0]);
+                        checkList.appendChild(subTask);
+                    }
+                    checkList.appendChild(addSubtaskButton);
+                    selectedTodo.after(checkList);
+                    counter++;
                 }
-                checkList.appendChild(addSubtaskButton);
-                selectedTodo.after(checkList);
-                counter++;
             }
 
             const taskBtn = document.createElement('button');
@@ -275,10 +277,12 @@ export const eventMaster = function(collection){
             Array.from(element.childNodes).find(child => child.className === 'add_task').remove();
             Array.from(element.childNodes).find(child => child.className === 'delete_list').remove();
             Array.from(tableHead.childNodes).find(child => child.className === 'head_row').remove();
-            const todos = Array.from(tableHead.parentElement.childNodes[1].childNodes);
-            for(let todo of todos){
-                if(todo.className === 'checklist' || todo.className === 'add_subtask'){
-                    todo.remove();
+            if(tableHead.parentElement.childNodes[1]){
+                const todos = Array.from(tableHead.parentElement.childNodes[1].childNodes);
+                for(let todo of todos){
+                    if(todo.className === 'checklist' || todo.className === 'add_subtask'){
+                        todo.remove();
+                    }
                 }
             }
         });
