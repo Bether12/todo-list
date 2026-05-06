@@ -71,8 +71,6 @@ export const eventMaster = function(collection){
             let counter = 0;
             for(let todo of list_iter.todos){
                 let selectedTodo = DOMTodos[counter];
-                console.log(selectedTodo);
-                console.log(DOMTodos);
                 if(selectedTodo.className === 'checklist'){
                     counter++;
                     selectedTodo = DOMTodos[counter];
@@ -86,7 +84,29 @@ export const eventMaster = function(collection){
                 addSubtaskButton.textContent = 'Add Subtask';
                 addSubtaskButton.className = 'add_subtask';
                 addSubtaskButton.addEventListener('click', (e)=>{
+                    const dialog = document.createElement('dialog');
+                    const label = document.createElement('label');
+                    label.textContent = "New subtask's description:";
+                    label.htmlFor = 'subtask_input';
+                    const input = document.createElement('input');
+                    input.id = 'subtask_input';
+                    input.placeholder = 'Be awesome';
+                    input.minLength = 2;
+                    const button = document.createElement('button');
+                    button.textContent = 'Add subtask';
+                    button.addEventListener('click', (e)=>{
+                        e.preventDefault();
+                        dialog.close();
+                        collection.addSubTask( list_iter.name, todo.title ,input.value);
+                        dialog.remove();
+                        refresh_lists();
+                    });
 
+                    dialog.appendChild(label);
+                    dialog.appendChild(input);
+                    dialog.appendChild(button);
+                    container.appendChild(dialog);
+                    dialog.showModal();
                 });
                 
                 for(let subtask of todo.checklist){
