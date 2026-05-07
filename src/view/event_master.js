@@ -101,7 +101,7 @@ export const eventMaster = function(collection){
                         button.addEventListener('click', (e)=>{
                             e.preventDefault();
                             dialog.close();
-                            collection.addSubTask( list_iter.name, todo.title ,input.value);
+                            collection.addSubTask(list_iter.name, todo.title ,input.value);
                             dialog.remove();
                             refresh_lists();
                         });
@@ -148,9 +148,7 @@ export const eventMaster = function(collection){
                                 button.addEventListener('click', (e)=>{
                                     e.preventDefault();
                                     dialog.close();
-                                    if(input.value.trim.length !== 0){
-                                        collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
-                                    }
+                                    collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
                                     dialog.remove();
                                     refresh_lists();
                                 });
