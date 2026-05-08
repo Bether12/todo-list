@@ -1,3 +1,5 @@
+import { parseISO, format } from 'date-fns' ;
+
 export const eventMaster = function(collection){
     function addListEventListener(element, container, refresher){
         element.addEventListener('click',(e)=>{
@@ -248,7 +250,7 @@ export const eventMaster = function(collection){
                     collection.addTodo(list_iter.name, 
                         taskNameInput.value, 
                         taskDescription,
-                        taskDateInput.value,
+                        format(parseISO(taskDateInput.value), 'dd/MM/yyyy HH:mm'),
                         taskPrInput.value
                     );
                     taskDialog.close();
