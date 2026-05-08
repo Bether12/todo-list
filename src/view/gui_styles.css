@@ -55,6 +55,26 @@
     justify-content: space-between;
 }
 
+.list_card .todos .checklist{
+    display: flex;
+    flex-direction: column;
+}
+
+.list_card .todos .checklist input{
+    margin-right: 15px;
+}
+
+.list_card .todos .checklist .add_subtask{
+    margin: 7px;
+    padding: 6px;
+    width: fit-content;
+    align-self: center;
+    border: 2px solid black;
+    border-radius: 10px;
+    color:black;
+    background: white;
+}
+
 .list_card .todos .todo td{
     display: flex;
     flex-wrap: wrap;
