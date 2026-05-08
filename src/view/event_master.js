@@ -6,7 +6,7 @@ export const eventMaster = function(collection){
 
             //Dialog components
             const form = document.createElement('form');
-            form.action='dialog';
+            form.action = 'dialog';
             const label = document.createElement('label');
             label.textContent = 'List name:';
             label.htmlFor = 'name_input';
@@ -22,10 +22,11 @@ export const eventMaster = function(collection){
 
             //Dialog-closing event
             formBtn.addEventListener('click', (e)=>{
-                e.preventDefault();
+                if(form.checkValidity() === false){
+                    return;
+                }
                 collection.addList(input.value);
                 refresher();
-                dialog.close();
             });
 
             form.appendChild(label);
@@ -88,6 +89,9 @@ export const eventMaster = function(collection){
                     addSubtaskButton.addEventListener('click', (e)=>{
                         const dialog = document.createElement('dialog');
                         dialog.className = 'dialog';
+
+                        const form = document.createElement('form');
+                        form.action = 'dialog';
                         const label = document.createElement('label');
                         label.textContent = "New subtask's description:";
                         label.htmlFor = 'subtask_input';
@@ -99,16 +103,17 @@ export const eventMaster = function(collection){
                         const button = document.createElement('button');
                         button.textContent = 'Add subtask';
                         button.addEventListener('click', (e)=>{
-                            e.preventDefault();
-                            dialog.close();
+                            if(form.checkValidity() === false){
+                                return;
+                            }
                             collection.addSubTask(list_iter.name, todo.title ,input.value);
-                            dialog.remove();
                             refresh_lists();
                         });
 
-                        dialog.appendChild(label);
-                        dialog.appendChild(input);
-                        dialog.appendChild(button);
+                        form.appendChild(label);
+                        form.appendChild(input);
+                        form.appendChild(button);
+                        dialog.appendChild(form);
                         container.appendChild(dialog);
                         dialog.showModal();
                     });
@@ -136,6 +141,9 @@ export const eventMaster = function(collection){
                             }else if(e.shiftKey === true){
                                 const dialog = document.createElement('dialog');
                                 dialog.className = 'dialog';
+
+                                const form = document.createElement('form');
+                                form.action = 'dialog';
                                 const label = document.createElement('label');
                                 label.textContent = "Subtask's new description:";
                                 label.htmlFor = 'subtask_input';
@@ -145,11 +153,12 @@ export const eventMaster = function(collection){
                                 input.minLength = 2;
                                 const button = document.createElement('button');
                                 button.textContent = 'Edit subtask';
+                                button.type = 'submit';
                                 button.addEventListener('click', (e)=>{
-                                    e.preventDefault();
-                                    dialog.close();
+                                    if(form.checkValidity() === false){
+                                        return;
+                                    }
                                     collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
-                                    dialog.remove();
                                     refresh_lists();
                                 });
 
@@ -231,8 +240,11 @@ export const eventMaster = function(collection){
                 btn.type = 'submit';
                 btn.textContent = 'Add Task';
                 btn.addEventListener('click', (e)=>{
-                    e.preventDefault();
-                    const taskDescription = taskDescripInput.value.trim().length == 0 ? '. . .' : taskDescripInput.value;
+                    e.stopPropagation();
+                    if(taskForm.checkValidity() === false){
+                        return;
+                    }
+                    const taskDescription = taskDescripInput.value.trim().length === 0 ? '. . .' : taskDescripInput.value;
                     collection.addTodo(list_iter.name, 
                         taskNameInput.value, 
                         taskDescription,
