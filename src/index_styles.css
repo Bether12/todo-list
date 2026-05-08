@@ -2,13 +2,14 @@
     --primary-color: #101010;
     --secondary-color: #6f6868;
     --accent: #f7a603;
+    font-family: 'Courier New', Courier, monospace;
+    min-width: max-content;
 }
 
 body{
     margin: 0;
-    height: 100vh;
-    width: 100vw;
-    border: 2px solid var(--primary-color);
+    height: 100%;
+    width: 100%;
 }
 
 header{
@@ -22,6 +23,7 @@ header{
 }
 
 header > #add_list{
+    font-family: inherit;
     padding: 6px;
     border: 2px solid ;
     border-radius: 10px;
@@ -29,6 +31,5 @@ header > #add_list{
 }
 
 .container{
-    height: clamp(75%, 60vh,80%);
-    overflow-y: scroll;
+    height: 100%;
 }

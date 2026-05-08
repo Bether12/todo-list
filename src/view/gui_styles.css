@@ -21,6 +21,7 @@
     border-radius: 10px;
     color:black;
     background: white;
+    font-family: inherit;
 }
 
 .list_card .delete_list{
@@ -29,6 +30,7 @@
     border-radius: 10px;
     color:black;
     background: white;
+    font-family: inherit;
 }
 
 .list_card .tasks_todo{
@@ -37,22 +39,24 @@
     width: 100%;
 }
 
-.list_card .tasks_todo #table_head #head_row{
-    width: 100%;
-    display: flex;
-    justify-content:space-between;
-}
-
-.list_card .tasks_todo #table_head #head_row th{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+.list_card .tasks_todo .table_head .head_row{
+    display: grid;
+    grid-template-columns: 0.7fr 2fr 2fr 2fr;
+    gap: 10px;
 }
 
 .list_card .todos .todo{
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 0.7fr 2fr 2fr 2fr;
+    gap: 10px;
+}
+
+.list_card .todos .todo td{
+    justify-self: center;
+}
+
+.list_card .todos .todo .check_td{
+    justify-self:stretch;
 }
 
 .list_card .todos .checklist{
@@ -73,12 +77,7 @@
     border-radius: 10px;
     color:black;
     background: white;
-}
-
-.list_card .todos .todo td{
-    display: flex;
-    flex-wrap: wrap;
-    width: clamp(25ch, fit-content, 30ch);
+    font-family: inherit;
 }
 
 /*Dialog, form and input styles*/
