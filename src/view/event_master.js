@@ -313,7 +313,6 @@ export const eventMaster = function(collection){
     };
 
     function todoAddEventListener(element, list_iter, todo_iter, refresh_lists){
-        //Implement granular refresh
         element.addEventListener('click', (e)=>{
             e.stopPropagation();
             if(e.ctrlKey === true){

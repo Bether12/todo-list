@@ -61,7 +61,7 @@
     width: clamp(25ch, fit-content, 30ch);
 }
 
-/*Dialog styles*/
+/*Dialog, form and input styles*/
 .dialog{
     display: flex;
     flex-direction: column; 
@@ -80,4 +80,14 @@ input:required, select:required{
 
 input:valid, select:valid{
     border: 1px solid green;
+}
+
+.check_div, .title_div, .description_div, .date_div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 5px;
+    padding: 4px;
+    border: 3px solid var(--accent);
+    border-radius: 10px;
 }
