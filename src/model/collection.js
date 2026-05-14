@@ -87,7 +87,6 @@ export class Collection{
         if(description.trim().length === 0){
             return;
         }
-        console.log(Object.hasOwn(this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle), 'addSubTask'));
        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).addSubTask(description);
        this.saveToStorage();
     }
