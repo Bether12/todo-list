@@ -10,6 +10,13 @@ export function Gui(list_collection){
 
     const refresh_lists = function(){
         container.innerHTML = '';
+        if(collection.list.length === 0){
+            const p = document.createElement('p');
+            p.textContent = 'This look desertic... Try adding a list!';
+            p.style.fontSize = '48px';
+            p.style.textAlign = 'center';
+            container.appendChild(p);
+        }
         for(let i of collection.list){
             const list_card = document.createElement('div');
             list_card.className = 'list_card';
@@ -37,7 +44,7 @@ export function Gui(list_collection){
             for(let j of i.todos){
                 const todo = document.createElement('tr');
                 todo.className = 'todo';
-                todo.dataset.id = j.getId();
+                todo.dataset.id = j.id;
                 if(j.priority === 'high'){
                     todo.style.borderLeft = '3px solid red';
                 }else if(j.priority === 'medium'){

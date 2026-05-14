@@ -1,16 +1,12 @@
 export class Todo{
-    #id = crypto.randomUUID();
-
     constructor(title, description, dueDate, priority){
+        this.id = crypto.randomUUID();
         this.done = false;
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
         this.checklist = [];
-    }
-    getId(){
-        return this.#id;
     }
 
     addSubTask(description){

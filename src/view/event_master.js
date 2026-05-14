@@ -105,6 +105,7 @@ export const eventMaster = function(collection){
                         const button = document.createElement('button');
                         button.textContent = 'Add subtask';
                         button.addEventListener('click', (e)=>{
+                            e.preventDefault();
                             if(form.checkValidity() === false){
                                 return;
                             }
