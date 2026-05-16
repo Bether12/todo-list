@@ -27,7 +27,11 @@ export class Collection{
     }
     addList(name){
         if(name.trim().length === 0){
-            throw Error("List name cannot be empty");
+            window.alert('List name cannot be empty');
+            return;
+        }else if(this.list.find(list => list.name === name)){
+            window.alert(`List name ${name} already exists`);
+            return;
         }else{
             this.list.push({name: name, todos: []});
             this.saveToStorage();
@@ -39,7 +43,8 @@ export class Collection{
     }
     addTodo(listName,title, description, dueDate, priority, notes){
         if(title.trim().length === 0 || dueDate.trim().length === 0 || priority.trim().length === 0){
-            throw Error("Mandatory task fields cannot be empty");
+            window.alert('Mandatory task fields cannot be empty');
+            return;
         }else{
             for(let list of this.list){
                 if(list.name === listName){
