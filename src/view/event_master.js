@@ -458,19 +458,21 @@ export const eventMaster = function(collection){
             }
         });
 
-        element.addEventListener('dblclick', (e)=>{
+        element.addEventListener('click', (e)=>{
             e.stopPropagation();
             const td = e.target.closest('td');
             if(!td){
                 return;
-            }else if(td.className === 'check_td' && td.childNodes.length > 1){
-                td.removeChild(td.childNodes[1]);
-            }else if(td.className === 'title' && td.childNodes.length > 1){
-                td.removeChild(td.childNodes[1]);
-            }else if(td.className === 'description' && td.childNodes.length > 1){
-                td.removeChild(td.childNodes[1]);
-            }else if(td.className === 'due_date' && td.childNodes.length > 1){
-                td.removeChild(td.childNodes[1]);
+            }else if(e.shiftKey === true){
+                if(td.className === 'check_td' && td.childNodes.length > 1){
+                    td.removeChild(td.childNodes[1]);
+                }else if(td.className === 'title' && td.childNodes.length > 1){
+                    td.removeChild(td.childNodes[1]);
+                }else if(td.className === 'description' && td.childNodes.length > 1){
+                    td.removeChild(td.childNodes[1]);
+                }else if(td.className === 'due_date' && td.childNodes.length > 1){
+                    td.removeChild(td.childNodes[1]);
+                }
             }
         });
     };
