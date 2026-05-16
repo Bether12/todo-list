@@ -14,6 +14,7 @@ export class Collection{
                         newTodo.done = todo.done;
                         newTodo.checklist = todo.checklist;
                         newTodo.id = todo.id;
+                        listHolder.todos.push(newTodo);
                     }
                     this.list.push(listHolder);
                 }
