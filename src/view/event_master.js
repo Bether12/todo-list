@@ -112,7 +112,7 @@ export const eventMaster = function(collection){
                                 form.reportValidity();
                                 return;
                             }
-                            collection.addSubTask(list_iter.name, todo.title ,input.value);
+                            collection.addSubTask(list_iter.name, todo.id ,input.value);
                             refresh_lists();
                         });
 
@@ -137,13 +137,13 @@ export const eventMaster = function(collection){
                             subTask.style.textDecoration = 'line-through';
                         }
                         check.addEventListener('click', (e)=>{
-                            collection.toggleSubTask(element.dataset.name, todo.title, subTask.dataset.id);
+                            collection.toggleSubTask(element.dataset.name, todo.id, subTask.dataset.id);
                             subTask.style.textDecoration = (subTask.style.textDecoration === 'line-through') ? 'none' : 'line-through';
                         });
                         subTask.addEventListener('click', (e)=>{
                             if(e.ctrlKey === true){
                                 e.target.remove();
-                                collection.deleteSubTask(list_iter.name, todo.title, subTask.dataset.id);
+                                collection.deleteSubTask(list_iter.name, todo.id, subTask.dataset.id);
                             }else if(e.shiftKey === true){
                                 const dialog = document.createElement('dialog');
                                 dialog.className = 'dialog';
@@ -166,7 +166,7 @@ export const eventMaster = function(collection){
                                         form.reportValidity();
                                         return;
                                     }
-                                    collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
+                                    collection.editSubTask(list_iter.name, todo.id, subTask.dataset.id, input.value);
                                     refresh_lists();
                                 });
 
@@ -317,7 +317,7 @@ export const eventMaster = function(collection){
     function checkEventListener(element, list_iter, todo_iter, todo_row){
         element.addEventListener('click', (e)=>{
             e.stopPropagation();
-            collection.toggleDoneTodo(list_iter.name, todo_iter.title);
+            collection.toggleDoneTodo(list_iter.name, todo_iter.id);
             todo_row.style.textDecoration = (todo_row.style.textDecoration === 'line-through') ? 'none' : 'line-through';
         }); 
     };
@@ -328,10 +328,10 @@ export const eventMaster = function(collection){
             if(e.ctrlKey === true){
                 e.stopPropagation();
                 const task = e.target;
-                const taskName = task.closest('.todo').children[1].textContent;
+                const taskId = task.closest('.todo').dataset.id;
                 if(task){
                     const listName = task.closest('.list_card').childNodes[0].dataset.name;
-                    collection.deleteTodo(listName, taskName);
+                    collection.deleteTodo(listName, taskId);
                     refresh_lists();
                 }
             }

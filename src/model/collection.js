@@ -68,11 +68,11 @@ export class Collection{
             }
         }
     }
-    toggleDoneTodo(listName, title){
+    toggleDoneTodo(listName, id){
         for(let list of this.list){
             if(list.name === listName){
                 for(let todo of list.todos){
-                    if(todo.title === title){
+                    if(todo.id === id){
                         todo.done = todo.done ? false : true;
                         this.saveToStorage();
                     }
@@ -80,38 +80,38 @@ export class Collection{
             }
         }
     }
-    deleteTodo(listName, title){
+    deleteTodo(listName, id){
         for(let list of this.list){
             if(list.name === listName){
-                list.todos = list.todos.filter(todo => todo.title !== title);
+                list.todos = list.todos.filter(todo => todo.id !== id);
                 this.saveToStorage();
             }
         }
     }
 
-    addSubTask(listName, todoTitle, description){
+    addSubTask(listName, todoId, description){
         if(description.trim().length === 0){
             return;
         }
-       this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).addSubTask(description);
+       this.list.find(list => list.name === listName).todos.find(todo => todo.id === todoId).addSubTask(description);
        this.saveToStorage();
     }
 
-    editSubTask(listName, todoTitle, id, newDescription){
+    editSubTask(listName, todoId, id, newDescription){
         if(newDescription.trim().length === 0){
             return;
         }
-        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).editSubTask(id, newDescription);
+        this.list.find(list => list.name === listName).todos.find(todo => todo.id === todoId).editSubTask(id, newDescription);
         this.saveToStorage();
     }
 
-    toggleSubTask(listName, todoTitle, id){
-        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).toggleSubTask(id);
+    toggleSubTask(listName, todoId, id){
+        this.list.find(list => list.name === listName).todos.find(todo => todo.id === todoId).toggleSubTask(id);
         this.saveToStorage();
     }
 
-    deleteSubTask(listName, todoTitle, id){
-        this.list.find(list => list.name === listName).todos.find(todo => todo.title === todoTitle).deleteSubTask(id);
+    deleteSubTask(listName, todoId, id){
+        this.list.find(list => list.name === listName).todos.find(todo => todo.id === todoId).deleteSubTask(id);
         this.saveToStorage();
     }
 
