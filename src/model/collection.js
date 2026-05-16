@@ -54,11 +54,11 @@ export class Collection{
             }
         }
     }
-    editTodo(listName, title, whatToEdit, value){
-        if((whatToEdit === 'title' || whatToEdit === 'dueDate' || whatToEdit === 'priority') && value === ''){
+    editTodo(listName, id, whatToEdit, value){
+        if((whatToEdit === 'title' || whatToEdit === 'dueDate' || whatToEdit === 'priority') && value.trim() === ''){
             return;
         }else{
-            const todo = this.list.find(elem => elem.name === listName).todos.find(elemn => elemn.title === title);
+            const todo = this.list.find(elem => elem.name === listName).todos.find(todo => todo.id === id);
             if(whatToEdit === 'description' && value.trim().length === 0){
                 todo[whatToEdit] = '. . . ';
                 this.saveToStorage();

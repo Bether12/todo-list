@@ -368,7 +368,7 @@ export const eventMaster = function(collection){
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
-                    collection.editTodo(list_iter.name, todo_iter.title, 'priority', newInput.value);
+                    collection.editTodo(list_iter.name, todo_iter.id, 'priority', newInput.value);
                     div.remove();
                     refresh_lists();
                 });
@@ -394,7 +394,7 @@ export const eventMaster = function(collection){
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
-                    collection.editTodo(list_iter.name, todo_iter.title, 'title', newInput.value);
+                    collection.editTodo(list_iter.name, todo_iter.id, 'title', newInput.value);
                     div.remove();
                     refresh_lists();
                 });
@@ -419,7 +419,7 @@ export const eventMaster = function(collection){
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
-                    collection.editTodo(list_iter.name, todo_iter.title, 'description', newInput.value);
+                    collection.editTodo(list_iter.name, todo_iter.id, 'description', newInput.value);
                     div.remove();
                     refresh_lists();
                 });
@@ -444,7 +444,7 @@ export const eventMaster = function(collection){
                 const newButton = document.createElement('button');
                 newButton.textContent = 'Edit';
                 newButton.addEventListener('click', (e)=>{
-                    collection.editTodo(list_iter.name, todo_iter.title, 'dueDate', newInput.value);
+                    collection.editTodo(list_iter.name, todo_iter.id, 'dueDate', newInput.value);
                     div.remove();
                     refresh_lists();
                 });
