@@ -24,7 +24,9 @@ export const eventMaster = function(collection){
 
             //Dialog-closing event
             formBtn.addEventListener('click', (e)=>{
+                e.preventDefault();
                 if(form.checkValidity() === false){
+                    form.reportValidity();
                     return;
                 }
                 collection.addList(input.value);
@@ -107,6 +109,7 @@ export const eventMaster = function(collection){
                         button.addEventListener('click', (e)=>{
                             e.preventDefault();
                             if(form.checkValidity() === false){
+                                form.reportValidity();
                                 return;
                             }
                             collection.addSubTask(list_iter.name, todo.title ,input.value);
@@ -158,7 +161,9 @@ export const eventMaster = function(collection){
                                 button.textContent = 'Edit subtask';
                                 button.type = 'submit';
                                 button.addEventListener('click', (e)=>{
+                                    e.preventDefault();
                                     if(form.checkValidity() === false){
+                                        form.reportValidity();
                                         return;
                                     }
                                     collection.editSubTask(list_iter.name, todo.title, subTask.dataset.id, input.value);
@@ -244,7 +249,9 @@ export const eventMaster = function(collection){
                 btn.textContent = 'Add Task';
                 btn.addEventListener('click', (e)=>{
                     e.stopPropagation();
+                    e.preventDefault();
                     if(taskForm.checkValidity() === false){
+                        taskForm.reportValidity();
                         return;
                     }
                     const taskDescription = taskDescripInput.value.trim().length === 0 ? '. . .' : taskDescripInput.value;
